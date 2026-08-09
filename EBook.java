@@ -32,4 +32,9 @@ public class EBook extends Book implements DigitalAccess {
         return (rentalPricePerDay * rentalDurationDays) + (fileSizeMB * SERVER_DAILY_RATE);
     }
 
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Additional Info -> This type of book is the best for your portable needs!");
+    }
 }
