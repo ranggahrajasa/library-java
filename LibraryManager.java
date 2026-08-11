@@ -34,15 +34,15 @@ public class LibraryManager {
         DateTimeFormatter showTimeFormat = DateTimeFormatter.ofPattern("dd-MM-yy HH-mm-ss");
         String transactionTimeFormatted = localTimeData.format(showTimeFormat);
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))) {
-            writer.write("============================================");
+            writer.write("=============================================");
             writer.newLine();
-            writer.write("       RANGGAH MUSIC STUDIO RECEIPT        ");
+            writer.write("              LIBRARY BOOK LOAN              ");
             writer.newLine();
-            writer.write("============================================");
+            writer.write("=============================================");
             writer.newLine();
             writer.write("Transaction Date : " + localTimeData.format(showTimeFormat));
             writer.newLine();
-            writer.write("--------------------------------------------");
+            writer.write("---------------------------------------------");
             writer.newLine();
             int index = 0;
             for (Book book1 : bookList) {
@@ -50,17 +50,17 @@ public class LibraryManager {
                         bookCodes.get(index),
                         book1.title,
                         book1.rentalDurationDays,
-                        book1.rentalPricePerDay * book1.rentalDurationDays);
+                        book1.calculateRentalFee());
                 writer.write(logTransaksi);
                 writer.newLine();
                 index++;
             }
             int totalRevenue = calculateTotalRevenue(bookList);
-            writer.write("--------------------------------------------");
+            writer.write("---------------------------------------------");
             writer.newLine();
             writer.write("Total Revenue     : IDR " + totalRevenue);
             writer.newLine();
-            writer.write("============================================");
+            writer.write("=============================================");
             writer.newLine();
             writer.newLine();
             writer.newLine();

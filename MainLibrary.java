@@ -44,8 +44,10 @@ public class MainLibrary {
                 return rentalDurationDays;
             } catch (InvalidLoanDurationException e) {
                 System.out.println(e.getMessage());
+                System.out.println("-------------------------------");
             } catch (Exception e) {
                 System.out.println("[ERROR] Input must be a valid integer! Please try again.");
+                System.out.println("-------------------------------");
                 input.nextLine();
             }
         }
@@ -55,6 +57,9 @@ public class MainLibrary {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        System.out.println("=== LIBRARY BOOK LOAN ===");
+        System.out.println("-------------------------------");
+        LibraryManager manager = new LibraryManager();
         Scanner input = new Scanner(System.in);
         List<Book> loanRack = new ArrayList<>();
         Map<String, Book> libraryCatalog = new HashMap<>();
@@ -68,9 +73,11 @@ public class MainLibrary {
             String choice = input.nextLine();
             if (!choice.equalsIgnoreCase("a") && !choice.equalsIgnoreCase("b")) {
                 System.out.println("[ERROR] Input must be a valid choice! Please try again.");
+                System.out.println("-------------------------------");
                 error = true;
                 continue;
             } else {
+                error = false;
             }
             System.out.println("Input book title: ");
             String bookTitle = input.nextLine();
@@ -87,11 +94,30 @@ public class MainLibrary {
             }
             libraryCatalog.put(bookCode, loanRack.get(bookIndex - 1));
             bookIndex++;
-            error = false;
+            System.out.println("Do you want to add more books? (A = Yes / Press Any Key = No)");
+            String addMore = input.nextLine();
+            if (addMore.equalsIgnoreCase("a")) {
+                error = true;
+            }
         }
         for (Book book : loanRack) {
             book.displayInfo();
-
+            System.out.println("-------------------------------");
         }
+
+        int totalRevenue = manager.calculateTotalRevenue(loanRack);
+        System.out.println("Total library revenue: IDR " + totalRevenue + ".");
+        System.out.println("-------------------------------");
+        System.out.println("=== CATALOG SEARCH FEATURE ===");
+        System.out.println("Enter book code to search: ");
+        String searchCode = input.nextLine();
+        Book searchResult = libraryCatalog.get(searchCode);
+        if (searchResult != null) {
+            System.out.println("Book found!");
+            searchResult.displayInfo();
+        } else {
+            System.out.println("Book not found.");
+        }
+        manager.exportReceiptToFile(loanRack, bookCodes, "library_receipt.txt");
     }
 }

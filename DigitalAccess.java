@@ -10,6 +10,6 @@ package com.mycompany.Library;
  */
 public interface DigitalAccess {
     int getCloudServerFee();
-    int getAccessBandwith();
+    int getAccessBandwidth();
     int SERVER_DAILY_RATE = 2000;
 }

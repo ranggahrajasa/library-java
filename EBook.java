@@ -23,7 +23,7 @@ public class EBook extends Book implements DigitalAccess {
     }
 
     @Override
-    public int getAccessBandwith() {
+    public int getAccessBandwidth() {
         return 1000;
     }
 
